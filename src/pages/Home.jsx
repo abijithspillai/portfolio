@@ -8,7 +8,7 @@ import sjpsLogo from "../assets/sjpslogo.png";
 
 const skills = [
   { name: "Python", category: "Languages", icon: "https://cdn.simpleicons.org/python" },
-  { name: "Java", category: "Languages", icon: "https://cdn.simpleicons.org/java" },
+  { name: "Java", category: "Languages", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" },
   { name: "C", category: "Languages", icon: "https://cdn.simpleicons.org/c" },
   { name: "JavaScript", category: "Languages", icon: "https://cdn.simpleicons.org/javascript" },
   { name: "React", category: "Frontend", icon: "https://cdn.simpleicons.org/react" },
