@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from "react";
 import SocialDock from "../components/SocialDock";
+import SingleRowLogoCloud from "../components/SingleRowLogoCloud";
 import { InteractiveHoverButton } from "@/registry/magicui/interactive-hover-button";
 
 import myPicture from "../assets/mypicture.png";
@@ -224,18 +225,13 @@ export default function Home() {
           Technologies and tools I work with to bring digital products to life.
         </p>
 
-        <div className="skills-pills" data-aos="fade-up">
-          {skills.map((skill, i) => (
-            <div
-              className="skill"
-              key={skill.name}
-              data-aos="zoom-in"
-              data-aos-delay={i * 40}
-            >
-              <img src={skill.icon} alt={`${skill.name} logo`} />
-              <span>{skill.name}</span>
-            </div>
-          ))}
+        <div data-aos="fade-up">
+          <SingleRowLogoCloud
+            label="Tech I work with"
+            items={skills}
+            intervalMs={2000}
+            chunkSize={4}
+          />
         </div>
       </section>
 

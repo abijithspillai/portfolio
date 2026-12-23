@@ -614,43 +614,70 @@ footer {
   margin-bottom: 25px;
 }
 
-.skills-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  margin-top: 20px;
-  margin-bottom: 40px;
-}
-
-.skill {
+.single-row-logo-cloud {
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  color: var(--text-primary);
-  padding: 10px 20px;
-  border-radius: 30px;
-  font-weight: 600;
-  font-size: 1rem;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 24px 28px;
+  margin-top: 20px;
+  margin-bottom: 44px;
+  border-radius: 18px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
-  box-shadow: 0 4px 15px var(--glass-shadow);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 8px 32px var(--glass-shadow);
 }
 
-.skill:hover {
-  transform: translateY(-5px) scale(1.05);
-  background: rgba(229, 9, 20, 0.1);
-  border-color: rgba(229, 9, 20, 0.5);
-  box-shadow: 0 10px 25px rgba(229, 9, 20, 0.2);
+.logo-cloud-label {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+  letter-spacing: -0.01em;
 }
 
-.skill img {
-  height: 24px;
-  width: 24px;
-  filter: drop-shadow(0 2px 4px var(--glass-shadow));
+.logo-cloud-stage {
+  flex: 1;
+  min-width: 0;
+}
+
+.logo-cloud-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 16px 20px;
+  width: 100%;
+}
+
+.logo-cloud-entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  opacity: 0.88;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logo-cloud-entry:hover {
+  opacity: 1;
+  transform: translateY(-1px);
+}
+
+.logo-cloud-entry img {
+  height: 22px;
+  width: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+:root:not([data-theme="light"]) .logo-cloud-entry img[alt="GitHub logo"] {
+  filter: invert(1);
 }
 
 /* ---------- Home CTA Section ---------- */
@@ -1075,22 +1102,34 @@ footer {
     padding: 0 8px;
   }
 
-  .skills-pills {
-    gap: 8px;
+  .single-row-logo-cloud {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding: 20px 16px;
     margin-top: 14px;
     margin-bottom: 30px;
+    border-radius: 14px;
   }
 
-  .skill {
-    padding: 7px 13px;
-    font-size: 0.84rem;
-    gap: 8px;
-    border-radius: 20px;
+  .logo-cloud-stage {
+    width: 100%;
   }
 
-  .skill img {
-    height: 18px;
-    width: 18px;
+  .logo-cloud-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+  }
+
+  .logo-cloud-entry {
+    font-size: 0.86rem;
+    gap: 7px;
+  }
+
+  .logo-cloud-entry img {
+    height: 19px;
+    width: 19px;
   }
 
   /* Bottom CTA Section Mobile */
