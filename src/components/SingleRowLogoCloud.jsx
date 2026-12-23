@@ -5,7 +5,7 @@ export default function SingleRowLogoCloud({
   label = "Tech Stack",
   items = [],
   intervalMs = 2400,
-  chunkSize = 6,
+  chunkSize = 4,
 }) {
   const sets = [];
   for (let i = 0; i < items.length; i += chunkSize) {
@@ -13,38 +13,26 @@ export default function SingleRowLogoCloud({
   }
 
   const [activeSetIndex, setActiveSetIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
-    if (sets.length <= 1 || isPaused) return;
+    if (sets.length <= 1) return;
 
     const timer = setInterval(() => {
       setActiveSetIndex((prev) => (prev + 1) % sets.length);
     }, intervalMs);
 
     return () => clearInterval(timer);
-  }, [sets.length, intervalMs, isPaused]);
+  }, [sets.length, intervalMs]);
 
   const currentItems = sets[activeSetIndex] || [];
 
   return (
-    <div
-      className="single-row-logo-cloud"
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-    >
+    <div className="single-row-logo-cloud">
       <span className="logo-cloud-label">{label}</span>
 
       <div className="logo-cloud-stage">
         <AnimatePresence mode="wait">
-          <motion.div
-            key={activeSetIndex}
-            className="logo-cloud-row"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-          >
+          <motion.div key={activeSetIndex} className="logo-cloud-row">
             {currentItems.map((item, idx) => (
               <motion.div
                 key={item.name}
@@ -53,8 +41,8 @@ export default function SingleRowLogoCloud({
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
                 transition={{
-                  duration: 0.32,
-                  delay: idx * 0.055,
+                  duration: 0.3,
+                  delay: idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
               >
